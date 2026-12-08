@@ -56,10 +56,10 @@ class LanguageToggleByFlagPlugin extends BlockPlugin
 
     public function getContents($templateMgr, $request = null)
     {
-        $templateMgr->assign('isPostRequest', $request->isPost());
+        $request ??= Application::get()->getRequest();
+        $templateMgr->assign('isPostRequest', $request ? $request->isPost() : false);
 
         if (!SessionManager::isDisabled()) {
-            $request ??= Application::get()->getRequest();
             $context = $request->getContext();
             $locales = Locale::getFormattedDisplayNames(
                 isset($context)
