@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @defgroup plugins_blocks_languageToggleByFlag Flag Language Toggle Block Plugin
  */
