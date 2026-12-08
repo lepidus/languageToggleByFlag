@@ -115,8 +115,8 @@ class LanguageToggleByFlagBlockPlugin extends BlockPlugin
 
     public function getContents($templateMgr, $request = null)
     {
-
-        $templateMgr->assign('isPostRequest', $request->isPost());
+        $request = $request ?? Application::get()->getRequest();
+        $templateMgr->assign('isPostRequest', $request ? $request->isPost() : false);
         if (!defined('SESSION_DISABLE_INIT')) {
             $journal = $request->getJournal();
             if (isset($journal)) {
